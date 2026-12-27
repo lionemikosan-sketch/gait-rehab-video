@@ -204,7 +204,7 @@ body.rec #ctrl{display:none}
 #start{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(31,27,24,.45);cursor:pointer}
 #start div{background:var(--or);color:#fff;font-size:30px;font-weight:800;border-radius:999px;padding:18px 46px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 #start.hide{display:none}
-</style>
+@media (max-height:500px){#ctrl{gap:6px;margin-top:6px;flex-wrap:nowrap}#ctrl button,#ctrl select{padding:4px 8px;font-size:13px}#time{min-width:88px;font-size:12px}#seek{min-width:60px}}</style>
 </head>
 <body class="s1">
 <div id="wrap">
@@ -508,12 +508,12 @@ addEventListener("keydown",e=>{
   else if(e.key==="c"||e.key==="C")bCC.click();
   else if(e.key==="f"||e.key==="F")document.getElementById("bFS").click();
 });
-(function(){const vp=document.getElementById("viewport"),st=document.getElementById("stage");
- window.fit=function(){const rec=document.body.classList.contains("rec");const ct=document.getElementById("ctrl");vp.style.width="0px";ct.style.width="0px";
-  const iw=document.documentElement.clientWidth,ih=document.documentElement.clientHeight;const W=iw-(rec?0:12),H=ih-(rec?0:ct.dataset.h?+ct.dataset.h:iw<640?110:64);
-  const s=Math.min(W/1280,H/720);vp.style.width=1280*s+"px";vp.style.height=720*s+"px";vp.style.transform="none";
-  st.style.width="1280px";st.style.height="720px";st.style.transformOrigin="top left";st.style.transform=`scale(${s})`;
-  ct.style.width=Math.max(Math.min(600,iw),1280*s)+"px";};})();
+(function(){const vp=document.getElementById("viewport"),st=document.getElementById("stage"),ct=document.getElementById("ctrl");
+ window.fit=function(){const rec=document.body.classList.contains("rec");vp.style.width="0px";ct.style.width="0px";
+  const iw=document.documentElement.clientWidth,ih=document.documentElement.clientHeight,W=iw-(rec?0:12);let s=W/1280;
+  for(let k=0;k<3;k++){ct.style.width=Math.max(Math.min(640,iw),Math.min(iw,1280*s))+"px";s=Math.min(W/1280,(ih-(rec?0:ct.offsetHeight+16))/720);}
+  vp.style.width=1280*s+"px";vp.style.height=720*s+"px";vp.style.transform="none";
+  st.style.width="1280px";st.style.height="720px";st.style.transformOrigin="top left";st.style.transform=`scale(${s})`;};})();
 const qs=new URLSearchParams(location.search);
 if(qs.has("rec")){document.body.classList.add("rec","no-tr");document.getElementById("start").classList.add("hide");}
 addEventListener("resize",fit);fit();
