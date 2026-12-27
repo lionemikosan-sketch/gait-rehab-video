@@ -1,0 +1,6 @@
+.env
+.env.*
+audio/lines/
+*.mp4
+.DS_Store
+_tools/
